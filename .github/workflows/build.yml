@@ -26,8 +26,7 @@ jobs:
       - name: Accept Android SDK licences
         shell: bash
         run: |
-          set -o pipefail
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes)
 
       - name: Install Android SDK
         run: |
@@ -50,4 +49,3 @@ jobs:
           name: Fishing-QA-Companion-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          
